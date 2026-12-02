@@ -180,7 +180,7 @@ export function DataTableDefault<T>({
   }, [defaultSearch]);
 
   return (
-    <div className="w-full">
+    <div className="w-full overflow-x-auto">
       {(enableSearch || enableColumnVisibility || renderToolbarLeft || renderToolbarRight) && (
         <div className="flex items-center pb-4 pt-1 gap-4">
           <div className="flex items-center gap-4">

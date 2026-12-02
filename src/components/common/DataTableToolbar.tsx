@@ -19,6 +19,7 @@ type DataTableToolbarProps = {
   searchPlaceholder?: string;
   filtersSlot?: React.ReactNode;
   actionsSlot?: React.ReactNode;
+  customSlot?: React.ReactNode;
 };
 
 const DataTableToolbar = (props: DataTableToolbarProps) => {
@@ -28,6 +29,7 @@ const DataTableToolbar = (props: DataTableToolbarProps) => {
     searchPlaceholder = 'Tìm kiếm...',
     filtersSlot,
     actionsSlot,
+    customSlot,
   } = props;
 
   const hasSearchValue = Boolean(searchValue && searchValue.length > 0);
@@ -68,6 +70,8 @@ const DataTableToolbar = (props: DataTableToolbarProps) => {
       </div>
 
       {actionsSlot && <div className={cn('')}>{actionsSlot}</div>}
+
+      {customSlot && <div className="basis-full">{customSlot}</div>}
     </div>
   );
 };

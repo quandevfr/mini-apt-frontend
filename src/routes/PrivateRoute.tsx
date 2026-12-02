@@ -13,8 +13,8 @@ const RoomPage = lazy(() => import('@/pages/RoomPage'));
 const SentMessagePage = lazy(() => import('@/pages/SentMessagePage'));
 const CreateTenantPage = lazy(() => import('@/pages/tenant/CreateTenantPage'));
 const TenantPage = lazy(() => import('@/pages/TenantPage'));
-const ManagerPage = lazy(() => import('@/pages/manager/ManagerPage'));
-const CreateManagerPage = lazy(() => import('@/pages/manager/CreateManagerPage'));
+const EmployeePage = lazy(() => import('@/pages/employee/EmployeePage'));
+const CreateEmployeePage = lazy(() => import('@/pages/employee/CreateEmployeePage'));
 const ContractPage = lazy(() => import('@/pages/ContractPage'));
 const CreateContractPage = lazy(() => import('@/pages/contract/CreateContractPage'));
 
@@ -177,20 +177,20 @@ export const PRIVATE_ROUTES: IPrivateRouteObject[] = [
         element: <ApartmentPage />,
       },
       {
-        path: PATHS.PAGE.MANAGERS.INDEX,
+        path: PATHS.PAGE.EMPLOYEES.INDEX,
         handle: {
-          breadcrumb: 'Quản lý nhân sự',
+          breadcrumb: 'Nhân viên',
         },
         children: [
           {
             index: true,
-            element: <ManagerPage />,
+            element: <EmployeePage />,
           },
           {
-            path: PATHS.PAGE.MANAGERS.CREATE,
-            element: <CreateManagerPage />,
+            path: PATHS.PAGE.EMPLOYEES.CREATE,
+            element: <CreateEmployeePage />,
             handle: {
-              breadcrumb: 'Thêm quản lý nhân sự',
+              breadcrumb: 'Thêm nhân viên',
             },
           },
         ],

@@ -14,9 +14,9 @@ export const PATHS = {
   PAGE: {
     DASHBOARD: '/',
     SENT_MESSAGE: '/sent-message',
-    MANAGERS: {
-      INDEX: '/managers',
-      CREATE: '/managers/create',
+    EMPLOYEES: {
+      INDEX: '/employees',
+      CREATE: '/employees/create',
     },
     APARTMENTS: {
       INDEX: '/apartments',

@@ -2,6 +2,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Provider } from 'react-redux';
+import { MotionConfig } from 'motion/react';
 
 // Components
 import App from './App.tsx';
@@ -21,7 +22,9 @@ createRoot(document.getElementById('root')!).render(
       <AppInitializer>
         <ThemeProvider defaultTheme="system" storageKey="vite-ui-theme">
           <AuthProvider>
-            <App />
+            <MotionConfig reducedMotion="user">
+              <App />
+            </MotionConfig>
           </AuthProvider>
         </ThemeProvider>
       </AppInitializer>
