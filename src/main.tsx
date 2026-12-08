@@ -9,12 +9,12 @@ import App from './App.tsx';
 
 // Context
 import { AuthProvider } from './context/AuthContext.tsx';
-import { ThemeProvider } from './context/ThemeContext.tsx';
 import { store } from './store/store.ts';
 
 // Styles
 import './global.css';
 import AppInitializer from '@/components/common/AppInitializer.tsx';
+import { ThemeProvider } from '@/themes/ThemeProvider.tsx';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
