@@ -11,6 +11,9 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 
+// Others
+import { cn } from '@/libs/utils';
+
 type Theme = 'light' | 'dark' | 'system';
 
 const options: { value: Theme; label: string; icon: typeof Sun }[] = [
@@ -47,7 +50,7 @@ export function ModeToggle() {
         </Button>
       </DropdownMenuTrigger>
 
-      <DropdownMenuContent align="end" className="w-40">
+      <DropdownMenuContent align="end" sideOffset={8} className={cn('w-40 dark:bg-[#171717]')}>
         {options.map(({ value, label, icon: Icon }) => (
           <DropdownMenuItem key={value} onClick={() => setTheme(value)} className="gap-2">
             <Icon className="h-4 w-4" />
