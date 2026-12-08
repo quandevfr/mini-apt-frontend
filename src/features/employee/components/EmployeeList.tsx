@@ -49,7 +49,8 @@ export type Employee = {
 const data: Employee[] = [
   {
     id: '1',
-    avatarUrl: 'https://images.pexels.com/photos/37303431/pexels-photo-37303431.jpeg',
+    avatarUrl:
+      'https://images.pexels.com/photos/37303431/pexels-photo-37303431.jpeg?auto=compress&cs=tinysrgb&w=150&h=150&fit=crop',
     username: 'Nguyễn Thị Minh Anh',
     email: 'minhanh.nguyen@miniapartment.vn',
     phoneNumber: '0987654321',
@@ -62,7 +63,8 @@ const data: Employee[] = [
   },
   {
     id: '2',
-    avatarUrl: 'https://images.pexels.com/photos/26524771/pexels-photo-26524771.jpeg',
+    avatarUrl:
+      'https://images.pexels.com/photos/26524771/pexels-photo-26524771.jpeg?auto=compress&cs=tinysrgb&w=150&h=150&fit=crop',
     username: 'Trần Hoàng Nam',
     email: 'nam.tran@miniapartment.vn',
     phoneNumber: '0912345678',
@@ -75,7 +77,8 @@ const data: Employee[] = [
   },
   {
     id: '3',
-    avatarUrl: 'https://images.pexels.com/photos/31716100/pexels-photo-31716100.jpeg',
+    avatarUrl:
+      'https://images.pexels.com/photos/31716100/pexels-photo-31716100.jpeg?auto=compress&cs=tinysrgb&w=150&h=150&fit=crop',
     username: 'Lê Thu Trang',
     email: 'trang.le@miniapartment.vn',
     phoneNumber: '0934567890',
@@ -88,7 +91,8 @@ const data: Employee[] = [
   },
   {
     id: '4',
-    avatarUrl: 'https://images.pexels.com/photos/26524778/pexels-photo-26524778.jpeg',
+    avatarUrl:
+      'https://images.pexels.com/photos/26524778/pexels-photo-26524778.jpeg?auto=compress&cs=tinysrgb&w=150&h=150&fit=crop',
     username: 'Phạm Đức Mạnh',
     email: 'manh.pham@miniapartment.vn',
     phoneNumber: '0978112233',
@@ -101,7 +105,8 @@ const data: Employee[] = [
   },
   {
     id: '5',
-    avatarUrl: 'https://images.pexels.com/photos/26425563/pexels-photo-26425563.jpeg',
+    avatarUrl:
+      'https://images.pexels.com/photos/26425563/pexels-photo-26425563.jpeg?auto=compress&cs=tinysrgb&w=150&h=150&fit=crop',
     username: 'Vũ Khánh Linh',
     email: 'linh.vu@miniapartment.vn',
     phoneNumber: '0905667788',
@@ -131,7 +136,8 @@ const data: Employee[] = [
   },
   {
     id: '7',
-    avatarUrl: 'https://images.pexels.com/photos/35146280/pexels-photo-35146280.jpeg',
+    avatarUrl:
+      'https://images.pexels.com/photos/35146280/pexels-photo-35146280.jpeg?auto=compress&cs=tinysrgb&w=150&h=150&fit=crop',
     username: 'Bùi Thanh Hà',
     email: 'ha.bui@miniapartment.vn',
     phoneNumber: '0945778899',
@@ -157,7 +163,8 @@ const data: Employee[] = [
   },
   {
     id: '9',
-    avatarUrl: 'https://images.pexels.com/photos/32776462/pexels-photo-32776462.jpeg',
+    avatarUrl:
+      'https://images.pexels.com/photos/32776462/pexels-photo-32776462.jpeg?auto=compress&cs=tinysrgb&w=150&h=150&fit=crop',
     username: 'Đỗ Phương Thảo',
     email: 'thao.do@miniapartment.vn',
     phoneNumber: '0982556677',

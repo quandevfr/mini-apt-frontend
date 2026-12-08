@@ -4,6 +4,7 @@
 }
 @plugin "tailwindcss-animate";
 @import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
 
 @custom-variant dark (&:is(.dark *));
 
@@ -314,21 +315,42 @@
   }
 }
 
+@utility scrollbar-modern {
+  &::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  &::-webkit-scrollbar-track {
+    margin-block: 2px;
+    background: transparent;
+  }
+  &::-webkit-scrollbar-thumb {
+    border: 3px solid transparent;
+    border-radius: 9999px;
+    background-clip: content-box;
+    background-color: rgb(0 0 0 / 0.22);
+  }
+  &::-webkit-scrollbar-thumb:hover {
+    background-color: rgb(0 0 0 / 0.4);
+  }
+  &:where(.dark, .dark *)::-webkit-scrollbar-thumb {
+    background-color: rgb(255 255 255 / 0.18);
+  }
+  &:where(.dark, .dark *)::-webkit-scrollbar-thumb:hover {
+    background-color: rgb(255 255 255 / 0.34);
+  }
+}
+
 /* End custom class tailwind css v4 */
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
+    @apply scrollbar-modern;
   }
 
   body {
     @apply bg-background text-foreground;
-  }
-
-  html {
-    @apply scrollbar-thin;
-    @apply scrollbar-thumb-zinc-400 dark:scrollbar-thumb-zinc-600;
-    @apply scrollbar-track-transparent scrollbar-thumb-rounded-full;
   }
 
   img {
