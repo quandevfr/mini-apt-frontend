@@ -7,6 +7,7 @@ import { authApi } from '@/apis/authApi';
 // Types
 import type { SignInReq } from '@/types/auth';
 import { tokenManager } from '@/libs/tokenManager';
+import { toAuthError } from '@/libs/authError';
 
 export const signIn = createAsyncThunk(
   'auth/signin',
@@ -16,11 +17,12 @@ export const signIn = createAsyncThunk(
       const token = res.accessToken;
 
       tokenManager.set(token);
-      localStorage.setItem('user', JSON.stringify(res.user));
+      // localStorage.setItem('user', JSON.stringify(res.user));
 
       return res;
-    } catch {
-      return rejectWithValue('sign in failed');
+    } catch (error) {
+      // return rejectWithValue('sign in failed');
+      return rejectWithValue(toAuthError(error, 'sign in failed'));
     }
   }
 );
@@ -40,8 +42,9 @@ export const fetchMe = createAsyncThunk('auth/me', async (_, { rejectWithValue }
     const res = await authApi.fetchMe();
 
     return res;
-  } catch {
-    return rejectWithValue('fetch me failed');
+  } catch (error) {
+    // return rejectWithValue('fetch me failed');
+    return rejectWithValue(toAuthError(error, 'fetch me failed'));
   }
 });
 
@@ -52,8 +55,13 @@ export const refresh = createAsyncThunk('auth/refresh', async (_, { rejectWithVa
     tokenManager.set(res.accessToken);
 
     return res;
-  } catch {
-    tokenManager.clear();
-    return rejectWithValue('refresh token failed');
+  } catch (error) {
+    const authError = toAuthError(error, 'refresh token failed');
+
+    if (authError.status === 401 || authError.status === 403) {
+      tokenManager.clear();
+    }
+    // return rejectWithValue('refresh token failed');
+    return rejectWithValue(authError);
   }
 });

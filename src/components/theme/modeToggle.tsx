@@ -17,9 +17,9 @@ import { cn } from '@/libs/utils';
 type Theme = 'light' | 'dark' | 'system';
 
 const options: { value: Theme; label: string; icon: typeof Sun }[] = [
+  { value: 'system', label: 'Hệ thống', icon: Monitor },
   { value: 'light', label: 'Sáng', icon: Sun },
   { value: 'dark', label: 'Tối', icon: MoonStar },
-  { value: 'system', label: 'Hệ thống', icon: Monitor },
 ];
 
 export function ModeToggle() {

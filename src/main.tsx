@@ -19,15 +19,15 @@ import { ThemeProvider } from '@/themes/ThemeProvider.tsx';
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <Provider store={store}>
-      <AppInitializer>
-        <ThemeProvider defaultTheme="system" storageKey="vite-ui-theme">
+      <ThemeProvider defaultTheme="system" storageKey="vite-ui-theme">
+        <AppInitializer>
           <AuthProvider>
             <MotionConfig reducedMotion="user">
               <App />
             </MotionConfig>
           </AuthProvider>
-        </ThemeProvider>
-      </AppInitializer>
+        </AppInitializer>
+      </ThemeProvider>
     </Provider>
   </StrictMode>
 );

@@ -5,7 +5,7 @@ import { lazy } from 'react';
 const ApartmentDetailsPage = lazy(() => import('@/pages/apartment/ApartmentDetailsPage'));
 const CreateApartmentPage = lazy(() => import('@/pages/apartment/CreateApartmentPage'));
 const ApartmentPage = lazy(() => import('@/pages/ApartmentPage'));
-const DashboardPage = lazy(() => import('@/pages/DashboardPage'));
+import DashboardPage from '@/pages/DashboardPage';
 const InvoicePage = lazy(() => import('@/pages/InvoicePage'));
 const RequestPage = lazy(() => import('@/pages/RequestPage'));
 const CreateRoomPage = lazy(() => import('@/pages/room/CreateRoomPage'));

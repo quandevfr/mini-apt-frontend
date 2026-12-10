@@ -144,7 +144,7 @@ const MOCK_NOTIFICATIONS = [
   },
 ];
 
-const MotionBell = motion(Bell);
+const MotionBell = motion.create(Bell);
 
 const NotificationPopover = () => {
   const [notifications, setNotifications] = useState(MOCK_NOTIFICATIONS);

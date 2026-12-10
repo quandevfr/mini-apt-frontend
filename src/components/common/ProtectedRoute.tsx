@@ -1,5 +1,5 @@
 // Libs
-import { Navigate, Outlet } from 'react-router';
+import { Navigate, Outlet, useLocation } from 'react-router';
 
 // Others
 import { useAppSelector } from '@/store/hooks';
@@ -11,6 +11,7 @@ interface Props {
 
 const ProtectedRoute = (props: Props) => {
   const { allowedRoles } = props;
+  const location = useLocation();
 
   const { user, isInitialized } = useAppSelector((state) => state.auth);
 
@@ -19,7 +20,7 @@ const ProtectedRoute = (props: Props) => {
   if (!isInitialized) return null;
 
   if (!hasToken || !user) {
-    return <Navigate to="/auth/signin" replace />;
+    return <Navigate to="/auth/signin" state={{ from: location }} replace />;
   }
 
   const isAllowed = user?.roles?.find((r) => allowedRoles?.includes(r));

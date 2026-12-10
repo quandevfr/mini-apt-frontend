@@ -265,6 +265,17 @@
   --color-status-pending: color-mix(in oklab, var(--status-pending) 15%, transparent);
   --color-status-pending-dark: color-mix(in oklab, var(--status-pending) 10%, transparent);
   --color-status-pending-foreground: var(--status-pending-foreground);
+
+  --animate-loading-slide: loading-slide 1s ease-in-out infinite;
+
+  @keyframes loading-slide {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(250%);
+    }
+  }
 }
 
 /* Start custom class tailwind css v4 */

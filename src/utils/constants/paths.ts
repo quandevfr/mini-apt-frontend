@@ -41,4 +41,4 @@ export const PATHS = {
     INVOICES: '/invoices',
     REQUEST: '/requests',
   },
-};
+} as const;
