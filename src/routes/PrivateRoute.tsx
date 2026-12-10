@@ -5,7 +5,7 @@ import { lazy } from 'react';
 const ApartmentDetailsPage = lazy(() => import('@/pages/apartment/ApartmentDetailsPage'));
 const CreateApartmentPage = lazy(() => import('@/pages/apartment/CreateApartmentPage'));
 const ApartmentPage = lazy(() => import('@/pages/ApartmentPage'));
-const DashboardPage = lazy(() => import('@/pages/DashboardPage'));
+import DashboardPage from '@/pages/DashboardPage';
 const InvoicePage = lazy(() => import('@/pages/InvoicePage'));
 const RequestPage = lazy(() => import('@/pages/RequestPage'));
 const CreateRoomPage = lazy(() => import('@/pages/room/CreateRoomPage'));
@@ -13,6 +13,10 @@ const RoomPage = lazy(() => import('@/pages/RoomPage'));
 const SentMessagePage = lazy(() => import('@/pages/SentMessagePage'));
 const CreateTenantPage = lazy(() => import('@/pages/tenant/CreateTenantPage'));
 const TenantPage = lazy(() => import('@/pages/TenantPage'));
+const EmployeePage = lazy(() => import('@/pages/employee/EmployeePage'));
+const CreateEmployeePage = lazy(() => import('@/pages/employee/CreateEmployeePage'));
+const ContractPage = lazy(() => import('@/pages/ContractPage'));
+const CreateContractPage = lazy(() => import('@/pages/contract/CreateContractPage'));
 
 // Others
 import { PATHS } from '@/utils/constants/paths';
@@ -119,6 +123,25 @@ export const PRIVATE_ROUTES: IPrivateRouteObject[] = [
         ],
       },
       {
+        path: PATHS.PAGE.CONTRACTS.INDEX,
+        handle: {
+          breadcrumb: 'Hợp đồng thuê phòng',
+        },
+        children: [
+          {
+            index: true,
+            element: <ContractPage />,
+          },
+          {
+            path: PATHS.PAGE.CONTRACTS.CREATE,
+            element: <CreateContractPage />,
+            handle: {
+              breadcrumb: 'Hợp đồng mới',
+            },
+          },
+        ],
+      },
+      {
         path: PATHS.PAGE.INVOICES,
         handle: {
           breadcrumb: 'Hoá đơn thanh toán',
@@ -152,6 +175,25 @@ export const PRIVATE_ROUTES: IPrivateRouteObject[] = [
       {
         path: PATHS.PAGE.APARTMENTS.INDEX,
         element: <ApartmentPage />,
+      },
+      {
+        path: PATHS.PAGE.EMPLOYEES.INDEX,
+        handle: {
+          breadcrumb: 'Nhân viên',
+        },
+        children: [
+          {
+            index: true,
+            element: <EmployeePage />,
+          },
+          {
+            path: PATHS.PAGE.EMPLOYEES.CREATE,
+            element: <CreateEmployeePage />,
+            handle: {
+              breadcrumb: 'Thêm nhân viên',
+            },
+          },
+        ],
       },
     ],
   },

@@ -98,6 +98,24 @@ const formatMonthVN = (value?: string | null): string => {
   return `Tháng ${monthNumber}/${year}`;
 };
 
+function getAvatarInitials(fullName: string, maxLength = 2): string {
+  const cleaned = fullName.trim().replace(/\s+/g, ' ');
+  if (!cleaned) return '';
+
+  const parts = cleaned.split(' ');
+  const getFirstChar = (word: string) => Array.from(word)[0]?.toUpperCase() ?? '';
+
+  if (maxLength <= 1 || parts.length === 1) {
+    return getFirstChar(parts[0]);
+  }
+
+  // Lấy chữ cái đầu của từ đầu (Họ) và chữ cái đầu của từ cuối (Tên)
+  const firstInitial = getFirstChar(parts[0]);
+  const lastInitial = getFirstChar(parts[parts.length - 1]);
+
+  return `${firstInitial}${lastInitial}`;
+}
+
 export {
   formatPriceVnd,
   parseVnd,
@@ -109,4 +127,5 @@ export {
   parseMonth,
   buildMonthValue,
   formatMonthVN,
+  getAvatarInitials,
 };

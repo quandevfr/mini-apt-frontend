@@ -14,6 +14,10 @@ export const PATHS = {
   PAGE: {
     DASHBOARD: '/',
     SENT_MESSAGE: '/sent-message',
+    EMPLOYEES: {
+      INDEX: '/employees',
+      CREATE: '/employees/create',
+    },
     APARTMENTS: {
       INDEX: '/apartments',
       CREATE: '/apartments/create',
@@ -30,7 +34,11 @@ export const PATHS = {
       INDEX: '/tenants',
       CREATE: '/tenants/create',
     },
+    CONTRACTS: {
+      INDEX: '/contracts',
+      CREATE: '/contracts/create',
+    },
     INVOICES: '/invoices',
     REQUEST: '/requests',
   },
-};
+} as const;

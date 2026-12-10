@@ -5,9 +5,12 @@ import {
   FileText,
   FileX,
   GalleryVerticalEnd,
-  LayoutDashboard,
   MessageCircleMore,
   Users,
+  FilePenLine,
+  ReceiptText,
+  HardHat,
+  LayoutDashboard,
 } from 'lucide-react';
 
 // import { NavMain } from '@/components/sidebar/nav-main';
@@ -40,19 +43,14 @@ const data = {
   navOverviewGroupName: 'Tổng quan',
   navOverview: [
     {
-      title: 'Thống kê',
+      title: 'Trang chủ',
       url: PATHS.PAGE.DASHBOARD,
       icon: LayoutDashboard,
     },
-    {
-      title: 'Gửi thông báo',
-      url: PATHS.PAGE.SENT_MESSAGE,
-      icon: MessageCircleMore,
-    },
   ],
-  // Nhóm 2: Vận hành & con người
-  navManagementGroupName: 'Quản lý vận hành',
-  navManagement: [
+  // Nhóm 2: Tài sản & Khách thuê
+  navPropertiesAndTenantsGroupName: 'Tài sản & Khách thuê',
+  navPropertiesAndTenants: [
     {
       title: 'Chung cư mini',
       url: PATHS.PAGE.APARTMENTS.INDEX,
@@ -68,19 +66,38 @@ const data = {
       url: PATHS.PAGE.TENANTS.INDEX,
       icon: Users,
     },
+    {
+      title: 'Hợp đồng',
+      url: PATHS.PAGE.CONTRACTS.INDEX,
+      icon: FilePenLine,
+    },
   ],
-  // Nhóm 3: Tài chính & chăm sóc khách hàng
-  navFinanceAndSupportGroupName: 'Tài chính & Yêu cầu',
-  navFinanceAndSupport: [
+  // Nhóm 3: Tài chính & Vận hành
+  navFinanceAndOperationsGroupName: 'Tài chính & Vận hành',
+  navFinanceAndOperations: [
     {
       title: 'Hóa đơn thanh toán',
       url: PATHS.PAGE.INVOICES,
-      icon: FileText,
+      icon: ReceiptText,
     },
     {
       title: 'Yêu cầu / Báo hỏng',
       url: PATHS.PAGE.REQUEST,
-      icon: FileX,
+      icon: HardHat,
+    },
+    {
+      title: 'Thông báo',
+      url: PATHS.PAGE.SENT_MESSAGE,
+      icon: MessageCircleMore,
+    },
+  ],
+  // Nhóm 4: Quản trị
+  navManagementGroupName: 'Quản trị',
+  navManagement: [
+    {
+      title: 'Nhân viên',
+      url: PATHS.PAGE.EMPLOYEES.INDEX,
+      icon: Users,
     },
   ],
   navMain: [
@@ -156,6 +173,26 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   const { setOpenMobile, state } = useSidebar();
   const isCollapsed = state === 'collapsed';
 
+  const filteredNavData = React.useMemo(() => {
+    const isAdmin = user?.roles?.includes('ADMIN');
+
+    if (!isAdmin) {
+      return {
+        navOverview: data.navOverview,
+        navPropertiesAndTenants: data.navPropertiesAndTenants,
+        navFinanceAndOperations: data.navFinanceAndOperations,
+        navManagement: data.navManagement,
+      };
+    }
+
+    return {
+      navOverview: data.navOverview,
+      navPropertiesAndTenants: data.navPropertiesAndTenants,
+      navFinanceAndOperations: data.navFinanceAndOperations,
+      navManagement: data.navManagement,
+    };
+  }, [user?.roles]);
+
   return (
     <Sidebar collapsible="icon" {...props}>
       <SidebarHeader>
@@ -193,12 +230,21 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       </SidebarHeader>
 
       <SidebarContent className="beautiful-scrollbar">
-        <NavMainButton items={data.navOverview} groupName={data.navOverviewGroupName} />
-        <NavMainButton items={data.navManagement} groupName={data.navManagementGroupName} />
+        <NavMainButton items={filteredNavData.navOverview} groupName={data.navOverviewGroupName} />
         <NavMainButton
-          items={data.navFinanceAndSupport}
-          groupName={data.navFinanceAndSupportGroupName}
+          items={filteredNavData.navPropertiesAndTenants}
+          groupName={data.navPropertiesAndTenantsGroupName}
         />
+        <NavMainButton
+          items={filteredNavData.navFinanceAndOperations}
+          groupName={data.navFinanceAndOperationsGroupName}
+        />
+        {filteredNavData?.navManagement && (
+          <NavMainButton
+            items={filteredNavData.navManagement}
+            groupName={data.navManagementGroupName}
+          />
+        )}
         {/* <NavMain items={data.navMain} /> */}
       </SidebarContent>
 

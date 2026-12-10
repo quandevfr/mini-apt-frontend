@@ -12,6 +12,7 @@ import { ModeToggle } from '@/components/theme/modeToggle';
 import { cn } from '@/libs/utils';
 import { AppBreadcrumbs } from '@/components/AppBreadcrumbs';
 import { useGlobalLoading } from '@/hooks/useGlobalLoading';
+import NotificationPopover from '@/components/features/NotificationPopover';
 
 NProgress.configure({
   showSpinner: false, // ẩn spinner góc phải
@@ -54,6 +55,8 @@ const LayoutContent = () => {
             </div>
 
             <div className="flex items-center justify-end gap-2">
+              <NotificationPopover />
+
               <ModeToggle />
             </div>
           </div>
