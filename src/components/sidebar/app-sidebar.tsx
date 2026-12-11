@@ -4,7 +4,6 @@ import {
   Building,
   FileText,
   FileX,
-  GalleryVerticalEnd,
   MessageCircleMore,
   Users,
   FilePenLine,
@@ -31,6 +30,8 @@ import { PATHS } from '@/utils/constants/paths';
 import { useAppSelector } from '@/store/hooks';
 import { CustomLink } from '@/components/common/CustomLink';
 import { cn } from '@/libs/utils';
+import MiniAptLogo from '@/assets/logo/miniapt-logo.svg';
+import MiniAptIcon from '@/assets/logo/miniapt-icon.svg';
 
 // This is sample data.
 const data = {
@@ -206,23 +207,11 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                   setOpenMobile(false);
                 }}
               >
-                {/* <div className="text-sidebar-primary-foreground flex aspect-square size-8 items-center justify-center rounded-lg bg-muted">
-                  <img src="" alt="logo" className="" />
-                </div> */}
-
-                <div className="bg-primary text-primary-foreground flex size-8 items-center justify-center rounded-md shrink-0">
-                  <GalleryVerticalEnd className="size-4" />
-                </div>
-
-                <div
-                  className={cn(
-                    'flex flex-col gap-0.5 leading-none transition-all ease-in-out',
-                    isCollapsed && 'hidden'
-                  )}
-                >
-                  <span className="font-medium">Mini Apartment</span>
-                  <span className="text-xs text-sidebar-foreground">v1.0.0</span>
-                </div>
+                {isCollapsed ? (
+                  <img src={MiniAptIcon} alt="Mini Apt Icon" className={cn('h-10')} />
+                ) : (
+                  <img src={MiniAptLogo} alt="Mini Apt Logo" className={cn('h-10')} />
+                )}
               </CustomLink>
             </SidebarMenuButton>
           </SidebarMenuItem>
