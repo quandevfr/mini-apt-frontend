@@ -15,6 +15,7 @@ import NotFoundPage from './pages/NotFoundPage';
 import UnauthorizedPage from './pages/UnauthorizedPage';
 import ProtectedRoute from './components/common/ProtectedRoute';
 import PublicGuard from '@/components/common/PublicGuard';
+import SignInPage from '@/pages/auth/SignInPage';
 
 // Others
 
@@ -22,6 +23,10 @@ const router = createBrowserRouter([
   {
     element: <PublicGuard />,
     children: [
+      {
+        path: '/auth/signin',
+        element: <SignInPage />,
+      },
       {
         path: '/auth',
         element: <AuthLayout />,
