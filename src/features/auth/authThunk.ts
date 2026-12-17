@@ -8,6 +8,7 @@ import { authApi } from '@/apis/authApi';
 import type { SignInReq } from '@/types/auth';
 import { tokenManager } from '@/libs/tokenManager';
 import { toAuthError } from '@/libs/authError';
+import { refreshAccessToken } from '@/apis/axiosClient';
 
 export const signIn = createAsyncThunk(
   'auth/signin',
@@ -50,12 +51,11 @@ export const fetchMe = createAsyncThunk('auth/me', async (_, { rejectWithValue }
 
 export const refresh = createAsyncThunk('auth/refresh', async (_, { rejectWithValue }) => {
   try {
-    const res = await authApi.refresh();
+    const accessToken = await refreshAccessToken();
 
-    tokenManager.set(res.accessToken);
-
-    return res;
+    return { accessToken };
   } catch (error) {
+    console.log('refresh error:', error);
     const authError = toAuthError(error, 'refresh token failed');
 
     if (authError.status === 401 || authError.status === 403) {

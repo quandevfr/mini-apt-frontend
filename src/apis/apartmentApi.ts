@@ -22,7 +22,7 @@ export const apartmentApi = {
 
   deleteById: async (id: string): Promise<ApiResponse<void>> => {
     return axiosClient.delete(`/v1/apartments/${id}`, {
-      headers: { 'Skip-Show_Toast': 'true' },
+      skipSuccessToast: true,
       withCredentials: true,
     });
   },
@@ -30,7 +30,7 @@ export const apartmentApi = {
   deleteMany: async (body: DeleteManyPayload): Promise<ApiResponse<void>> => {
     return axiosClient.delete('/v1/apartments', {
       data: body,
-      headers: { 'Skip-Show_Toast': 'true' },
+      skipSuccessToast: true,
       withCredentials: true,
     });
   },

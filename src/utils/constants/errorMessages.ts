@@ -12,6 +12,7 @@ export const ERROR_MESSAGES: Record<string, string> = {
   NETWORK_ERROR:
     'Thiết bị của bạn đã mất kết nối Internet. Vui lòng kiểm tra lại internet và thử lại!',
   UNKNOWN_ERROR: 'Đã có lỗi xảy ra. Vui lòng thử lại sau!',
+  SERVER_UNREACHABLE: 'Không thể kết nối tới máy chủ.',
 };
 
 export const getErrorMessage = (code: string | undefined): string => {

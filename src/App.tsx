@@ -18,6 +18,7 @@ import PublicGuard from '@/components/common/PublicGuard';
 import SignInPage from '@/pages/auth/SignInPage';
 
 // Others
+import { useTheme } from '@/themes/ThemeProvider';
 
 const router = createBrowserRouter([
   {
@@ -58,9 +59,20 @@ const router = createBrowserRouter([
 ]);
 
 function App() {
+  const { theme } = useTheme();
   return (
     <>
-      <Toaster richColors position="top-center" expand={true} />
+      <Toaster
+        theme={theme}
+        richColors
+        position="top-right"
+        closeButton
+        duration={4000}
+        expand={true}
+        toastOptions={{
+          className: 'pointer-events-auto',
+        }}
+      />
       <RouterProvider router={router} />
     </>
   );
