@@ -51,14 +51,14 @@ export const roomApi = {
 
   deleteById: async (id: string): Promise<ApiResponse<void>> => {
     return axiosClient.delete(`/v1/rooms/${id}`, {
-      headers: { 'Skip-Show_Toast': 'true' },
+      skipSuccessToast: true,
     });
   },
 
   deleteMany: async (body: DeleteManyPayload): Promise<ApiResponse<void>> => {
     return axiosClient.delete('/v1/rooms', {
       data: body,
-      headers: { 'Skip-Show_Toast': 'true' },
+      skipSuccessToast: true,
     });
   },
 
